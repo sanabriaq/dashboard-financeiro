@@ -69,7 +69,7 @@
 
       <!-- FORMULÁRIO -->
       <section class="bloco bloco-form">
-        <h2>Nova despesa <span class="seta">↘</span></h2>
+        <h2>Despesas</h2>
 
         <div class="form-grupo">
           <label for="descricao">Descrição</label>
@@ -121,8 +121,9 @@
         <div class="bloco-cabeca">
           <h2>Lançamentos</h2>
           <div class="cabeca-direita">
-            <button class="btn-ordem" id="btn-ordem" title="Ordenar">↓ Recentes</button>
-            <button class="btn-exportar" id="btn-exportar" title="Exportar CSV">↓ CSV</button>
+            <button class="btn-limpar" id="btn-limpar" title="Excluir todas as despesas desta categoria" hidden>🗑 Limpar</button>
+            <button class="btn-ordem" id="btn-ordem" title="Ordenar">Recentes</button>
+            <button class="btn-exportar" id="btn-exportar" title="Exportar CSV">CSV</button>
             <span class="contador" id="contador">0</span>
           </div>
         </div>
@@ -138,6 +139,8 @@
           <button class="chip" data-filtro="Lazer">🎮 Lazer</button>
           <button class="chip" data-filtro="Saúde">💊 Saúde</button>
           <button class="chip" data-filtro="Moradia">🏠 Moradia</button>
+          <button class="chip" data-filtro="Internet">🌐 Internet</button>
+          <button class="chip" data-filtro="Moto">🏍️ Moto</button>
           <button class="chip" data-filtro="Outros">📦 Outros</button>
         </div>
 

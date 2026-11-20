@@ -1,4 +1,3 @@
-
 let salario = parseFloat(localStorage.getItem('salario')) || 0;
 let despesas = JSON.parse(localStorage.getItem('despesas')) || [];
 let filtroAtivo = 'Todos';
@@ -12,7 +11,9 @@ const CATEGORIAS = {
   'Lazer': { cor: '#7b61ff', icone: '🎮' },
   'Saúde': { cor: '#ff8fd8', icone: '💊' },
   'Moradia': { cor: '#ffd23f', icone: '🏠' },
-  'Outros': { cor: '#bdb6a8', icone: '📦' },
+  'Internet': { cor: '#39d0a0', icone: '🌐' },  
+  'Moto':     { cor: '#ff9f43', icone: '🏍️' },  
+  'Outros':   { cor: '#bdb6a8', icone: '📦' },
 };
 
 // ELEMENTOS DO DOM
@@ -35,6 +36,7 @@ const inputValor = document.getElementById('valor');
 const selectCategoria = document.getElementById('categoria');
 const btnAdicionar = document.getElementById('btn-adicionar');
 const listaDespesas = document.getElementById('lista-despesas');
+const btnLimpar = document.getElementById('btn-limpar');
 
 // FUNÇÕES
 function formatarMoeda(valor) {
@@ -59,7 +61,7 @@ function formatarData(iso) {
   return d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' });
 }
 
-function calcularTotal() {
+function calcularTotal() { 
   return despesas.reduce((acc, d) => acc + d.valor, 0);
 }
 
@@ -291,7 +293,24 @@ document.getElementById('filtros').addEventListener('click', e => {
   filtroAtivo = chip.dataset.filtro;
   document.querySelectorAll('.chip').forEach(c => c.classList.remove('ativo'));
   chip.classList.add('ativo');
+  btnLimpar.hidden = filtroAtivo === 'Todos';
   renderizarLista();
+});
+
+btnLimpar.addEventListener('click', () => {
+  if (filtroAtivo === 'Todos') return;
+  const categoria = filtroAtivo;
+  const quantidade = despesas.filter(d => d.categoria === categoria).length;
+  if (quantidade === 0) return mostrarAviso('Nenhuma despesa nessa categoria.');
+  const confirmado = window.confirm(`Remover ${quantidade} despesa(s) de "${categoria}"?`);
+  if (!confirmado) return;
+  despesas = despesas.filter(d => d.categoria !== categoria);
+  filtroAtivo = 'Todos';
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('ativo'));
+  document.querySelector('.chip[data-filtro="Todos"]').classList.add('ativo');
+  btnLimpar.hidden = true;
+  atualizarTudo();
+  mostrarAviso(`${categoria} removida ✓`, 'sucesso');
 });
 
 
