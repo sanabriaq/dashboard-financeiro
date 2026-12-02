@@ -11,9 +11,9 @@ const CATEGORIAS = {
   'Lazer': { cor: '#7b61ff', icone: '🎮' },
   'Saúde': { cor: '#ff8fd8', icone: '💊' },
   'Moradia': { cor: '#ffd23f', icone: '🏠' },
-  'Internet': { cor: '#39d0a0', icone: '🌐' },  
-  'Moto':     { cor: '#ff9f43', icone: '🏍️' },  
-  'Outros':   { cor: '#bdb6a8', icone: '📦' },
+  'Internet': { cor: '#39d0a0', icone: '🌐' },
+  'Moto': { cor: '#ff9f43', icone: '🏍️' },
+  'Outros': { cor: '#bdb6a8', icone: '📦' },
 };
 
 // ELEMENTOS DO DOM
@@ -61,7 +61,7 @@ function formatarData(iso) {
   return d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' });
 }
 
-function calcularTotal() { 
+function calcularTotal() {
   return despesas.reduce((acc, d) => acc + d.valor, 0);
 }
 
@@ -104,18 +104,18 @@ function atualizarCards() {
 
 function renderizarLista() {
   listaDespesas.innerHTML = '';
- let visiveis = filtroAtivo === 'Todos'
+  let visiveis = filtroAtivo === 'Todos'
     ? despesas
     : despesas.filter(d => d.categoria === filtroAtivo);
 
-if (buscaAtiva) {
+  if (buscaAtiva) {
     visiveis = visiveis.filter(d =>
-        d.descricao.toLowerCase().includes(buscaAtiva.toLowerCase())
+      d.descricao.toLowerCase().includes(buscaAtiva.toLowerCase())
     );
-}
-    const ordenados = ordemAtiva === 'recentes'
-  ? [...visiveis].reverse()
-  : [...visiveis].sort((a, b) => b.valor - a.valor);
+  }
+  const ordenados = ordemAtiva === 'recentes'
+    ? [...visiveis].reverse()
+    : [...visiveis].sort((a, b) => b.valor - a.valor);
 
   if (visiveis.length === 0) {
     listaDespesas.innerHTML =
@@ -124,7 +124,7 @@ if (buscaAtiva) {
   }
 
   // Mais recentes primeiro
-ordenados.map((despesa, index) => ({ despesa, index })).forEach(({ despesa, index }) => {
+  ordenados.map((despesa, index) => ({ despesa, index })).forEach(({ despesa, index }) => {
     const info = CATEGORIAS[despesa.categoria] || CATEGORIAS.Outros;
     const li = document.createElement('li');
     li.innerHTML = `
@@ -323,7 +323,7 @@ document.getElementById('btn-ordem').addEventListener('click', () => {
 
 document.getElementById('btn-exportar').addEventListener('click', () => {
   if (despesas.length === 0) return mostrarAviso('Nenhuma despesa para exportar.');
-  
+
   const linhas = [
     ['Descrição', 'Categoria', 'Valor (R$)', 'Data'],
     ...despesas.map(d => [
